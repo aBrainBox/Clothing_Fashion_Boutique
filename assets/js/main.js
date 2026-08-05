@@ -134,6 +134,65 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================================================
+     Stat counters — figures tick up the first time their row is seen
+     ========================================================================== */
+  const counters = document.querySelectorAll('.stat-line strong, [data-count]');
+
+  const runCounter = (el, delay) => {
+    const raw = (el.dataset.count || el.textContent).trim();
+    // prefix / number / suffix — keeps the "%" on "100%" and any leading glyph.
+    const parts = raw.match(/^(\D*)([\d.,]+)(.*)$/);
+    if (!parts) return;
+
+    const [, prefix, digits, suffix] = parts;
+    const target = parseFloat(digits.replace(/,/g, ''));
+    if (!isFinite(target)) return;
+
+    const grouped = digits.includes(',');
+    const decimals = (digits.split('.')[1] || '').length;
+    // "06" and "01" have to stay two-up. Padding to the original digit count
+    // also holds the character count steady, so the row never reflows mid-count.
+    const pad = grouped || decimals ? 0 : digits.length;
+
+    const format = (value) => {
+      let out = grouped
+        ? value.toLocaleString(undefined, { maximumFractionDigits: decimals })
+        : value.toFixed(decimals);
+      if (pad) out = out.padStart(pad, '0');
+      return prefix + out + suffix;
+    };
+
+    const duration = 1600;
+    let start = null;
+
+    const tick = (now) => {
+      if (start === null) start = now;
+      const t = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - t, 3); // ease-out cubic — fast, then settles
+      el.textContent = format(target * eased);
+      if (t < 1) requestAnimationFrame(tick);
+      else el.textContent = raw; // land on the authored string exactly
+    };
+
+    el.textContent = format(0);
+    setTimeout(() => requestAnimationFrame(tick), delay);
+  };
+
+  if (counters.length && !prefersReducedMotion && 'IntersectionObserver' in window) {
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        counterObserver.unobserve(entry.target);
+        const row = entry.target.closest('.stat-line');
+        const index = row ? [...row.querySelectorAll('strong')].indexOf(entry.target) : 0;
+        runCounter(entry.target, Math.max(index, 0) * 120);
+      });
+    }, { threshold: 0.4 });
+
+    counters.forEach(el => counterObserver.observe(el));
+  }
+
+  /* ==========================================================================
      Wishlist (front-end demo state)
      Add-to-bag lives in cart.js, which owns the bag and its badge.
      ========================================================================== */
@@ -143,6 +202,23 @@ document.addEventListener('DOMContentLoaded', () => {
       const active = btn.classList.toggle('active');
       btn.setAttribute('aria-pressed', active);
       toast(active ? 'Saved to your wishlist' : 'Removed from your wishlist', active ? 'ph-heart' : 'ph-heart-break');
+    });
+  });
+
+  /* ==========================================================================
+     Password reveal
+     ========================================================================== */
+  document.querySelectorAll('.password-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const field = btn.closest('.password-field')?.querySelector('input');
+      if (!field) return;
+
+      const reveal = field.type === 'password';
+      field.type = reveal ? 'text' : 'password';
+      btn.querySelector('i').className = reveal ? 'ph ph-eye-slash' : 'ph ph-eye';
+      btn.setAttribute('aria-label', reveal ? 'Hide password' : 'Show password');
+      btn.setAttribute('aria-pressed', String(reveal));
+      field.focus();
     });
   });
 
@@ -191,7 +267,9 @@ document.addEventListener('DOMContentLoaded', () => {
           fail();
         } else if (input.type === 'email' && !validateEmail(input.value)) {
           fail('Please enter a valid email address');
-        } else if (input.type === 'password' && input.value.length < 8) {
+        // Not `type === 'password'`: revealing a field flips it to `text`, and
+        // that must not quietly skip the length rule.
+        } else if ((input.type === 'password' || input.closest('.password-field')) && input.value.length < 8) {
           fail('Password must be at least 8 characters');
         } else if (input.name === 'confirm_password') {
           const pwd = form.querySelector('input[name="password"]');

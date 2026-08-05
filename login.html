@@ -16,6 +16,12 @@
 </head>
 <body>
 
+  <!-- main.js binds these by class, exactly as it does in the navbar -->
+  <div class="auth-controls">
+    <button class="rtl-toggle" aria-label="Toggle text direction"></button>
+    <button class="theme-toggle" aria-label="Toggle dark mode"></button>
+  </div>
+
   <div class="auth-layout">
     <div class="auth-box animate-fade-in">
       <a href="index.html" class="logo" style="display:inline-block; margin-bottom: var(--space-5);">Aura</a>
@@ -31,11 +37,18 @@
 
         <div class="form-group">
           <label for="password">Password</label>
-          <input type="password" id="password" name="password" class="form-control" required placeholder="Enter your password">
+          <div class="password-field">
+            <input type="password" id="password" name="password" class="form-control" required placeholder="Enter your password">
+            <button type="button" class="password-toggle" aria-label="Show password" aria-pressed="false"><i class="ph ph-eye"></i></button>
+          </div>
           <span class="error-msg">This field is required</span>
         </div>
 
         <div class="auth-aside">
+          <div class="checkbox-group">
+            <input type="checkbox" id="remember" name="remember">
+            <label for="remember">Remember me</label>
+          </div>
           <a href="#" class="link-underline">Forgot password?</a>
         </div>
 
@@ -49,8 +62,8 @@
         Google
       </button>
 
-      <button class="btn btn-email">
-        <i class="ph ph-envelope"></i> Email Link
+      <button class="btn btn-apple">
+        <i class="ph ph-apple-logo"></i> Apple
       </button>
 
       <p class="auth-footnote">

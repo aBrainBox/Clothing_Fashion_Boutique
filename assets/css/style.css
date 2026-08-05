@@ -636,6 +636,16 @@ section.tight { padding-top: var(--space-8); padding-bottom: var(--space-8); }
 .section-head-split .subtext { text-align: left; margin: var(--space-2) 0 0; max-width: 44ch; }
 .section-head-split .eyebrow { margin-bottom: var(--space-2); }
 
+/* Centred variant — for heads with no trailing link, where `space-between`
+   just parks the single child on the left. */
+.section-head-split.centered { justify-content: center; text-align: center; }
+.section-head-split.centered h2 { text-align: center; }
+.section-head-split.centered .subtext {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .grid { display: grid; gap: var(--space-4); }
 .grid-4 { grid-template-columns: repeat(4, 1fr); }
 .grid-3 { grid-template-columns: repeat(3, 1fr); }
@@ -694,6 +704,20 @@ body.has-announcement .hero:first-of-type { padding-top: calc(var(--nav-h) + var
   padding: 0 var(--space-6);
 }
 .hero-content.centered { max-width: 980px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+.hero-content.centered .hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.hero-content.centered .hero-lede {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+.hero-content.centered .hero-meta {
+  justify-content: center;
+}
 .hero-inner { max-width: 720px; }
 
 .hero.light-text, .hero.light-text h1, .hero.light-text h2, .hero.light-text p { color: #fff; }
@@ -957,18 +981,36 @@ body.has-announcement .hero:first-of-type { padding-top: calc(var(--nav-h) + var
   justify-content: center;
   font-size: 1.05rem;
   color: var(--color-primary);
-  background: color-mix(in srgb, var(--color-secondary) 88%, transparent);
+  /* Nearly opaque, with a hairline and a soft lift. At 88% over a pale image
+     the chip dissolved into the photograph and the heart lost its ground. */
+  background: color-mix(in srgb, var(--color-secondary) 96%, transparent);
+  border: 1px solid var(--color-hairline);
+  box-shadow: 0 1px 6px rgba(20, 17, 14, 0.12);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   cursor: pointer;
   opacity: 0;
   transform: translateY(-6px);
-  transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out), color 0.3s var(--ease-out);
+  transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out), color 0.3s var(--ease-out),
+              background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
 }
 .product-card:hover .wishlist, .wishlist:focus-visible { opacity: 1; transform: translateY(0); }
 .wishlist:hover { color: var(--color-accent); }
-.wishlist.active { opacity: 1; transform: translateY(0); color: var(--color-accent); }
-.wishlist.active i::before { content: '\e2b3'; }
+/* Saved: the chip fills with accent and the heart flips to ink. Tinting the
+   glyph alone left accent-on-cream at 3.8:1 — legible as decoration, not as the
+   one thing telling you the piece is saved. Inverted it clears 4.8:1. */
+.wishlist.active {
+  opacity: 1;
+  transform: translateY(0);
+  color: var(--color-primary);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+.wishlist.active:hover { color: var(--color-primary); }
+/* --color-primary inverts to near-white in dark mode, which would sit at ~2:1
+   on the gold. The dark theme's ink lives in --color-secondary instead. */
+[data-theme="dark"] .wishlist.active,
+[data-theme="dark"] .wishlist.active:hover { color: var(--color-secondary); }
 
 .quick-add {
   position: absolute;
@@ -1132,6 +1174,35 @@ body.has-announcement .hero:first-of-type { padding-top: calc(var(--nav-h) + var
 .split-media:hover img { filter: saturate(1) contrast(1); }
 .split-body h2 { text-align: left; }
 .split-body .subtext { text-align: left; margin-left: 0; margin-bottom: var(--space-5); }
+.split-body.centered {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.split-body.centered h1,
+.split-body.centered h2 {
+  text-align: center;
+}
+.split-body.centered .hero-actions { justify-content: center; }
+.split-body.centered .subtext {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+/* Body copy that isn't a `.subtext` still needs the same measure, or a plain
+   paragraph runs wider than the lede above it and the centre axis stops reading. */
+.split-body.centered > p {
+  max-width: 58ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+.split-body.centered .stat-line {
+  justify-content: center;
+  width: 100%;
+}
+/* Centre each figure over its own label, not just the row as a group. */
+.split-body.centered .stat-line div { align-items: center; }
 .split-media-stack { position: relative; }
 .split-media-stack .stack-back { width: 78%; }
 .split-media-stack .stack-front {
@@ -1144,8 +1215,46 @@ body.has-announcement .hero:first-of-type { padding-top: calc(var(--nav-h) + var
 
 .stat-line { display: flex; gap: var(--space-8); margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--color-hairline); }
 .stat-line div { display: flex; flex-direction: column; }
-.stat-line strong { font-family: var(--font-display); font-size: 2rem; font-weight: 500; letter-spacing: -0.02em; color: var(--color-primary); }
+/* Tabular figures so the counting animation doesn't shuffle the row's width */
+.stat-line strong { font-family: var(--font-display); font-size: 2rem; font-weight: 500; letter-spacing: -0.02em; color: var(--color-primary); font-variant-numeric: tabular-nums; }
 .stat-line span { font-size: var(--text-micro); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--color-text-muted); }
+
+/* ==========================================================================
+   Lookbook — full-bleed campaign strip
+   Two tall frames flanking a stacked pair. Sits outside .container so it runs
+   edge to edge; the fixed height is what lets the tall cells span both rows.
+   ========================================================================== */
+.lookbook {
+  display: grid;
+  grid-template-columns: 1.15fr 0.8fr 1.15fr;
+  grid-template-rows: repeat(2, 1fr);
+  gap: var(--space-1);
+  height: clamp(440px, 64vh, 700px);
+}
+.lookbook-item {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--color-surface);
+}
+.lookbook-tall { grid-row: span 2; }
+.lookbook-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.86) contrast(1.03);
+  transition: transform 1.2s var(--ease-out), filter 1.2s var(--ease-out);
+}
+.lookbook-item:hover img,
+.lookbook-item:focus-visible img { transform: scale(1.05); filter: saturate(1) contrast(1); }
+.lookbook-caption {
+  margin: var(--space-3) 0 0;
+  text-align: center;
+  font-size: var(--text-micro);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
 
 /* Dark band section */
 .band-dark {
@@ -1168,6 +1277,8 @@ body.has-announcement .hero:first-of-type { padding-top: calc(var(--nav-h) + var
 .quote-card {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
   padding: var(--space-6) var(--space-5);
   border: 1px solid var(--color-hairline);
   background: transparent;
@@ -1193,13 +1304,15 @@ body.has-announcement .hero:first-of-type { padding-top: calc(var(--nav-h) + var
   color: var(--color-text);
   margin-bottom: var(--space-4);
 }
-.quote-stars { color: var(--color-accent); font-size: 0.75rem; letter-spacing: 0.3em; margin-bottom: var(--space-3); }
+.quote-stars { color: var(--color-accent); font-size: 1.15rem; letter-spacing: 0.3em; margin-bottom: var(--space-3); }
 .quote-author {
   margin-top: auto;
   padding-top: var(--space-4);
   border-top: 1px solid var(--color-hairline);
   display: flex;
   align-items: center;
+  justify-content: center;
+  width: 100%;
   gap: var(--space-2);
   font-size: var(--text-micro);
   font-weight: 500;
@@ -1207,6 +1320,7 @@ body.has-announcement .hero:first-of-type { padding-top: calc(var(--nav-h) + var
   text-transform: uppercase;
   color: var(--color-text-muted);
 }
+.quote-author span { text-align: left; }
 .quote-author strong { display: block; color: var(--color-primary); margin-bottom: 2px; }
 .quote-avatar {
   width: 46px;
@@ -1215,10 +1329,12 @@ body.has-announcement .hero:first-of-type { padding-top: calc(var(--nav-h) + var
   border-radius: 50%;
   object-fit: cover;
   background: var(--color-surface-2);
-  /* Held in monochrome rather than warming on hover — client portraits come
-     from mixed sources and their colour casts fight the warm neutral palette. */
+  /* Monochrome at rest so mixed-source portraits sit quietly against the warm
+     neutral palette; warms to full colour when the card is hovered. */
   filter: grayscale(1) contrast(1.03);
+  transition: filter 0.55s var(--ease-out);
 }
+.quote-card:hover .quote-avatar { filter: grayscale(0) contrast(1); }
 .band-dark .quote-author { border-top-color: rgba(251, 250, 247, 0.18); }
 
 /* ==========================================================================
@@ -1232,9 +1348,30 @@ body.has-announcement .hero:first-of-type { padding-top: calc(var(--nav-h) + var
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(to right, rgba(12,10,8,0.86) 0%, rgba(12,10,8,0.62) 55%, rgba(12,10,8,0.35) 100%);
+  background: linear-gradient(to bottom, rgba(12,10,8,0.65), rgba(12,10,8,0.8));
 }
 .newsletter-inner { max-width: 620px; color: #fff; }
+.newsletter-inner.centered {
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.newsletter-inner.centered h2 {
+  text-align: center;
+}
+.newsletter-inner.centered .subtext {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+  color: rgba(255,255,255,0.78);
+  margin-bottom: var(--space-5);
+}
+.newsletter-inner.centered .newsletter-form {
+  margin: 0 auto;
+  width: 100%;
+}
 .newsletter-inner h2 { text-align: left; color: #fff; }
 .newsletter-inner .subtext { text-align: left; margin-left: 0; color: rgba(255,255,255,0.78); margin-bottom: var(--space-5); }
 .newsletter-form { display: flex; gap: 0; border-bottom: 1px solid rgba(255,255,255,0.4); max-width: 520px; }
@@ -1258,7 +1395,7 @@ body.has-announcement .hero:first-of-type { padding-top: calc(var(--nav-h) + var
    Blog
    ========================================================================== */
 .blog-card .card-img-wrapper { aspect-ratio: 16 / 10; }
-.blog-card .card-inner { align-items: flex-start; text-align: left; padding: var(--space-3) 0 0; }
+.blog-card .card-inner { align-items: center; text-align: center; padding: var(--space-3) 0 0; }
 .blog-meta {
   font-size: var(--text-micro);
   color: var(--color-text-muted);
@@ -1267,13 +1404,16 @@ body.has-announcement .hero:first-of-type { padding-top: calc(var(--nav-h) + var
   letter-spacing: var(--track-label);
 }
 .blog-card h3 {
-  text-align: left;
+  text-align: center;
   font-size: var(--text-h4);
   line-height: 1.25;
   margin-bottom: var(--space-2);
   transition: color 0.35s var(--ease-out);
 }
 .blog-card:hover h3 { color: var(--color-accent); }
+/* Cards stretch to a shared row height, so pushing the button down on the auto
+   margin lines every Read More up regardless of how long the standfirst runs. */
+.blog-card .card-inner .btn { margin-top: auto; }
 
 /* ==========================================================================
    Forms
@@ -1330,6 +1470,18 @@ label {
   border: 1px solid var(--color-hairline);
   text-align: center;
 }
+/* Direction and theme toggles. The auth pages have no navbar to hold them, so
+   they float in the corner instead. `inset-inline-end` keeps them on the side
+   the page reads towards, mirroring with the rest of the layout in RTL. */
+.auth-controls {
+  position: fixed;
+  top: var(--space-3);
+  inset-inline-end: var(--space-3);
+  z-index: 1000;
+  display: flex;
+  gap: var(--space-1);
+}
+
 /* In dark mode the card must sit *above* the page, not below it */
 [data-theme="dark"] .auth-layout { background-color: var(--color-secondary); }
 [data-theme="dark"] .auth-box { background: var(--color-surface); }
@@ -1346,7 +1498,7 @@ label {
   letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
-.btn-google, .btn-email {
+.btn-google, .btn-apple {
   width: 100%;
   margin-bottom: var(--space-2);
   display: flex;
@@ -1357,8 +1509,31 @@ label {
   background: transparent;
   color: var(--color-primary);
 }
-.btn-google::before, .btn-email::before { background-color: var(--color-primary); }
-.btn-google:hover, .btn-email:hover { color: var(--color-secondary); border-color: var(--color-primary); }
+.btn-google::before, .btn-apple::before { background-color: var(--color-primary); }
+.btn-google:hover, .btn-apple:hover { color: var(--color-secondary); border-color: var(--color-primary); }
+.btn-apple i { font-size: 1.15rem; }
+
+/* Reveal toggle sits inside the field's own box so it tracks the input rather
+   than the .form-group, which also holds the label and the error line. */
+.password-field { position: relative; }
+.password-field .form-control { padding-inline-end: 2rem; }
+.password-toggle {
+  position: absolute;
+  inset-inline-end: 0;
+  top: var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--color-text-muted);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color 0.35s var(--ease-out);
+}
+.password-toggle:hover { color: var(--color-accent); }
 
 /* ==========================================================================
    Modal
@@ -1635,7 +1810,19 @@ tbody tr:hover, tr:hover { background: var(--color-surface); }
 /* Auth extras */
 .auth-box .subtext { font-size: var(--text-small); margin-bottom: var(--space-6); }
 .auth-box form { text-align: left; }
-.auth-aside { text-align: right; margin-bottom: var(--space-5); font-size: var(--text-small); }
+.auth-aside {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-5);
+  font-size: var(--text-small);
+}
+/* .checkbox-group is tuned for wrapping consent copy; on one line the box wants
+   to sit centred against the label rather than nudged down to the first line. */
+.auth-aside .checkbox-group { align-items: center; }
+.auth-aside .checkbox-group input { margin-top: 0; }
 .auth-footnote { margin-top: var(--space-5); font-size: var(--text-small); color: var(--color-text-muted); margin-bottom: 0; }
 
 /* 404 */
@@ -1783,6 +1970,10 @@ tbody tr:hover, tr:hover { background: var(--color-surface); }
   .split { grid-template-columns: 1fr; gap: var(--space-6); }
   .split-media-stack .stack-back { width: 100%; }
   .split-media-stack .stack-front { display: none; }
+  /* The split hero keeps its two columns on tablet-landscape (1024) — the
+     copy and portrait are the whole first impression, so they stay paired
+     until the viewport is genuinely narrow. */
+  .hero-split .split { grid-template-columns: 1fr 1fr; gap: var(--space-6); }
 }
 
 @media (max-width: 768px) {
@@ -1811,6 +2002,31 @@ tbody tr:hover, tr:hover { background: var(--color-surface); }
   .countdown div { min-width: 56px; }
   .page-header { padding-top: calc(var(--nav-h) + var(--announce-h) + var(--space-6)); }
   .feature-post .split-media img { aspect-ratio: 3 / 2; }
+  /* Below tablet the hero stacks: copy first, portrait beneath it (DOM order),
+     and the whole block centres on the axis of the image below it. */
+  .hero-split .split { grid-template-columns: 1fr; }
+  .hero-split .split-body { text-align: center; }
+  .hero-split .split-body .eyebrow { justify-content: center; }
+  .hero-split .split-body .eyebrow::after {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.6;
+  }
+  .hero-split .split-body .subtext { text-align: center; margin-left: auto; margin-right: auto; }
+  /* Grid rather than flex so both actions share one column width regardless
+     of label length. */
+  .hero-split .hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-split .hero-actions .btn { width: 100%; padding-left: 1.25em; padding-right: 1.25em; }
+  .hero-split .stat-line { justify-content: center; }
+  .hero-split .stat-line div { align-items: center; }
 }
 
 @media (max-width: 480px) {
@@ -1818,6 +2034,9 @@ tbody tr:hover, tr:hover { background: var(--color-surface); }
   .btn { padding: 1em 1.9em; }
   .hero-actions { flex-direction: column; align-items: stretch; }
   .hero-actions .btn { width: 100%; }
+  /* The split hero's actions are a grid at this width, so collapse the track
+     rather than relying on flex-direction above. */
+  .hero-split .hero-actions { grid-template-columns: 1fr; }
   .feature-row { grid-template-columns: 1fr; }
   .feature-item { border-left: 0; border-top: 1px solid var(--color-hairline); padding: var(--space-5) var(--space-3); }
   .feature-item:first-child { border-top: 0; }
@@ -1827,6 +2046,22 @@ tbody tr:hover, tr:hover { background: var(--color-surface); }
 
 @media (max-width: 360px) {
   .product-grid { grid-template-columns: 1fr; }
+}
+
+/* Keep "Remember me" and "Forgot password?" on one row on small phones. The
+   card is only ~232px wide inside its padding at 360, which the pair overruns
+   at full size — so the gaps close up and the type steps down a notch rather
+   than the row wrapping. Guarded at 400 because the overrun starts just above
+   360, not at it. */
+@media (max-width: 400px) {
+  .auth-aside {
+    flex-wrap: nowrap;
+    gap: var(--space-2);
+    font-size: 0.8125rem;
+  }
+  .auth-aside .checkbox-group { gap: var(--space-1); }
+  .auth-aside .checkbox-group label { font-size: 0.8125rem; }
+  .auth-aside a { white-space: nowrap; }
 }
 
 /* `hidden` must win over the component `display` values below — several of the
@@ -1874,34 +2109,21 @@ tbody tr:hover, tr:hover { background: var(--color-surface); }
 }
 
 /* ==========================================================================
-   Dark page header
-   Sets the title block off from the content below. In light mode it is deep
-   ink. In dark mode it becomes a raised surface instead of inverting to cream
-   — a bright band at the top of a dark page reads as a bug, not a device.
-   Pairs with `nav-overlay` on <body> so the navbar dissolves into the band.
+   Surface page header
+   Sets the title block off from the content below on the same tone the home2
+   split hero uses. `--color-surface` already flips per theme — warm cream over
+   the near-white page in light mode, a raised panel over near-black in dark —
+   so the band needs no per-theme colour of its own, and the type keeps the
+   ordinary theme-aware colours from `.page-header`.
    ========================================================================== */
-.page-header.header-dark {
-  background: var(--color-primary);
-  color: var(--color-ink-inverse);
+.page-header.header-surface {
+  background: var(--color-surface);
   margin-bottom: var(--space-10);
 }
-.header-dark h1 { color: var(--color-ink-inverse); }
-.header-dark .subtext { color: rgba(251, 250, 247, 0.68); }
-.header-dark .eyebrow { color: var(--color-accent-soft); }
-.header-dark .breadcrumb { color: rgba(251, 250, 247, 0.5); }
-.header-dark .breadcrumb a { color: rgba(251, 250, 247, 0.72); }
-.header-dark .breadcrumb a:hover { color: var(--color-accent-soft); }
-
-[data-theme="dark"] .page-header.header-dark {
-  background: var(--color-surface-2);
+/* The tonal step is slighter in dark mode, so the band gets an explicit edge. */
+[data-theme="dark"] .page-header.header-surface {
   border-bottom: 1px solid var(--color-hairline);
 }
-[data-theme="dark"] .header-dark h1 { color: var(--color-primary); }
-[data-theme="dark"] .header-dark .subtext { color: var(--color-text-muted); }
-[data-theme="dark"] .header-dark .eyebrow { color: var(--color-accent); }
-[data-theme="dark"] .header-dark .breadcrumb,
-[data-theme="dark"] .header-dark .breadcrumb a { color: var(--color-text-muted); }
-[data-theme="dark"] .header-dark .breadcrumb a:hover { color: var(--color-accent); }
 
 /* ==========================================================================
    Founders
@@ -1937,7 +2159,7 @@ tbody tr:hover, tr:hover { background: var(--color-surface); }
   text-transform: uppercase;
 }
 
-.founder-body { padding: var(--space-3) 0 0; }
+.founder-body { padding: var(--space-3) 0 0; text-align: center; }
 .founder-role {
   display: block;
   font-size: var(--text-micro);
@@ -1948,7 +2170,7 @@ tbody tr:hover, tr:hover { background: var(--color-surface); }
   margin-bottom: var(--space-1);
 }
 .founder-body h3 {
-  text-align: left;
+  text-align: center;
   font-size: var(--text-h4);
   margin-bottom: var(--space-2);
 }
@@ -1958,7 +2180,7 @@ tbody tr:hover, tr:hover { background: var(--color-surface); }
   color: var(--color-text-muted);
   margin-bottom: var(--space-3);
 }
-.founder-links { display: flex; gap: var(--space-1); }
+.founder-links { display: flex; gap: var(--space-1); justify-content: center; }
 .founder-links a {
   width: 36px;
   height: 36px;
@@ -2076,6 +2298,17 @@ tbody tr:hover, tr:hover { background: var(--color-surface); }
 .promo-body h2 { text-align: left; margin-bottom: var(--space-3); }
 .promo-body .subtext { text-align: left; margin: 0 0 var(--space-5); max-width: 42ch; }
 .promo-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-5); }
+
+/* Centred variant. The column stops stretching its children once align-items
+   is set, so the countdown — whose rule is a full-width hairline — has to ask
+   for the width back explicitly. */
+.promo-body.centered { align-items: center; text-align: center; }
+.promo-body.centered h2 { text-align: center; }
+.promo-body.centered .subtext { text-align: center; margin-left: auto; margin-right: auto; }
+.promo-body.centered .promo-code { align-self: center; }
+.promo-body.centered .promo-countdown { justify-content: center; width: 100%; }
+.promo-body.centered .promo-countdown div { align-items: center; }
+.promo-body.centered .promo-actions { justify-content: center; }
 
 .promo-code {
   display: inline-flex;
@@ -2627,4 +2860,338 @@ select.form-control option { background: var(--color-secondary); color: var(--co
   .cart-item-foot { flex-wrap: wrap; gap: var(--space-1); }
   .summary { padding: var(--space-4); }
   .checkout-steps li span:not(.step-num) { display: none; }
+
+  /* The promo panel is a grid item, so its min-content width sets the floor for
+     the whole band. Four countdown units on one row put that floor near 400px
+     and the panel spilled past a 360 viewport. Breaking them to a 2x2 drops the
+     floor to a single unit; min-width lets the item shrink to it. */
+  .promo-body { padding: var(--space-6) var(--space-4); min-width: 0; }
+  .promo-countdown { flex-wrap: wrap; gap: var(--space-3) var(--space-2); }
+  .promo-countdown div { flex: 0 0 calc(50% - (var(--space-2) / 2)); min-width: 0; }
+  .promo-code { max-width: 100%; flex-wrap: wrap; }
+}
+
+/* Responsive grid layout for 'Curated by Occasion' section */
+@media (min-width: 769px) {
+  #edit .grid-3 {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  #edit .grid-3 {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  #edit .grid-3 > *:nth-child(3) {
+    grid-column: span 2 !important;
+    justify-self: center !important;
+    width: 100% !important;
+    max-width: calc(50% - (var(--space-4) / 2)) !important;
+  }
+}
+
+@media (max-width: 360px) {
+  #edit .grid-3 {
+    grid-template-columns: 1fr !important;
+  }
+  #edit .grid-3 > *:nth-child(3) {
+    grid-column: span 1 !important;
+    max-width: 100% !important;
+  }
+}
+
+/* home2 Latest Additions (3 cards): three across on 1024/1440, two across at
+   768 with the odd card centred beneath them, and a single column at 360.
+   Keyed to the grid's own id, not `#new` — index.html reuses that section id
+   for New Arrivals, and the odd-card rule below is wrong for a 6-card grid. */
+@media (min-width: 769px) {
+  #latest-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  #latest-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  /* The third card spans both tracks, then narrows back to one column's width
+     so it sits centred under the pair above it. */
+  #latest-grid > *:nth-child(3) {
+    grid-column: span 2 !important;
+    justify-self: center !important;
+    width: 100% !important;
+    max-width: calc(50% - (var(--space-4) / 2)) !important;
+  }
+}
+
+@media (max-width: 360px) {
+  #latest-grid {
+    grid-template-columns: 1fr !important;
+  }
+  #latest-grid > *:nth-child(3) {
+    grid-column: span 1 !important;
+    max-width: 100% !important;
+  }
+}
+
+/* index New Arrivals (6 cards): three across on 1024/1440, two across at 768
+   for a clean 2x3, one at 360. Six divides evenly, so no odd card to centre. */
+@media (min-width: 769px) {
+  #arrivals-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+
+@media (min-width: 361px) and (max-width: 768px) {
+  #arrivals-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 360px) {
+  #arrivals-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Layout overrides for Atelier section: side-by-side on 1024/1440, stacked text first on 768/360 */
+@media (min-width: 769px) {
+  #craft-split {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  #craft-split {
+    grid-template-columns: 1fr !important;
+  }
+  #craft-split .split-body {
+    order: -1 !important; /* Forces text to display above the image */
+  }
+  /* Stacked, the atelier shot would run the full container width and tower over
+     the copy above it — cap and centre it instead. */
+  #craft-split .split-media {
+    max-width: 420px;
+    margin-inline: auto;
+  }
+}
+
+/* Layout overrides for Evening Edit section: side-by-side on 1024/1440, stacked text first on 768/360 */
+@media (min-width: 769px) {
+  #evening-split {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  #evening-split {
+    grid-template-columns: 1fr !important;
+  }
+  #evening-split .split-body {
+    order: -1 !important; /* Forces text to display above the image */
+  }
+}
+
+/* Contact: map and enquiry form side by side on 1024/1440, stacked on 768/360.
+   Store block first in the DOM, so the stacked order needs no reorder. */
+@media (min-width: 769px) {
+  #contact-split {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  #contact-split {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Journal grid — three across at 1440, two at 1024 and 768, one at 360. The
+   shared `.grid-3` rule drops to a single column from 768 down, which is what
+   the two-column band has to override. */
+@media (min-width: 1025px) {
+  #journal-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+
+@media (min-width: 361px) and (max-width: 1024px) {
+  #journal-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 360px) {
+  #journal-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Lookbook — the asymmetric strip holds to 769. Below that the tall cells stop
+   spanning and every frame takes the same portrait crop, so it becomes a plain
+   2x2, then a single column at 360. The fixed height goes with it. */
+@media (max-width: 768px) {
+  .lookbook {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: none;
+    height: auto;
+  }
+  .lookbook-tall { grid-row: auto; }
+  .lookbook-item { aspect-ratio: 4 / 5; }
+}
+
+@media (max-width: 360px) {
+  .lookbook { grid-template-columns: 1fr; }
+}
+
+/* Blog feature post: side-by-side on 1024/1440, stacked on 768/360. The image
+   precedes the copy in the DOM, so the stacked order needs an explicit reorder
+   to bring the text up top. */
+@media (min-width: 769px) {
+  .feature-post.split {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .feature-post.split {
+    grid-template-columns: 1fr !important;
+  }
+  .feature-post.split .split-body {
+    order: -1 !important;
+  }
+}
+
+/* Shop All grid — four across at 1440, three at 1024, two at 768, one at 360.
+   Scoped to #product-list so the home2 and index product grids keep their own
+   column counts. The band that needed fixing was 769–1024: the shared
+   `.product-grid` rule drops to two columns from 1024 down. */
+@media (min-width: 1440px) {
+  #product-list {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1439px) {
+  #product-list {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+
+@media (min-width: 361px) and (max-width: 768px) {
+  #product-list {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 360px) {
+  #product-list {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Three Principles: three across on 1024/1440, two across at 768 with the odd
+   card centred beneath them, and a single column at 360. */
+@media (min-width: 769px) {
+  #principles-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  #principles-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  #principles-grid > *:nth-child(3) {
+    grid-column: span 2 !important;
+    justify-self: center !important;
+    width: 100% !important;
+    max-width: calc(50% - (var(--space-4) / 2)) !important;
+  }
+}
+
+@media (max-width: 360px) {
+  #principles-grid {
+    grid-template-columns: 1fr !important;
+  }
+  #principles-grid > *:nth-child(3) {
+    grid-column: span 1 !important;
+    max-width: 100% !important;
+  }
+}
+
+/* Founders: three across on 1024/1440, two across at 768 with the odd card
+   centred beneath them, and a single column at 360. */
+@media (min-width: 769px) {
+  #founders .grid-3 {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  #founders .grid-3 {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  /* The third card spans both tracks, then narrows back to one column's width
+     so it sits centred under the pair above it. */
+  #founders .grid-3 > *:nth-child(3) {
+    grid-column: span 2 !important;
+    justify-self: center !important;
+    width: 100% !important;
+    max-width: calc(50% - (var(--space-4) / 2)) !important;
+  }
+}
+
+@media (max-width: 360px) {
+  #founders .grid-3 {
+    grid-template-columns: 1fr !important;
+  }
+  #founders .grid-3 > *:nth-child(3) {
+    grid-column: span 1 !important;
+    max-width: 100% !important;
+  }
+}
+
+/* Layout overrides for the About Vision section: side-by-side on 1024/1440,
+   stacked on 768/360. The copy already precedes the image in the DOM, so the
+   stacked order needs no `order` override — unlike the two blocks above. */
+@media (min-width: 769px) {
+  #vision-split {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  #vision-split {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Responsive grid layout for 'Testimonials' section */
+@media (min-width: 769px) {
+  #testimonials-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  #testimonials-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  #testimonials-grid > *:nth-child(3) {
+    grid-column: span 2 !important;
+    justify-self: center !important;
+    width: 100% !important;
+    max-width: calc(50% - (var(--space-4) / 2)) !important;
+  }
+}
+
+@media (max-width: 360px) {
+  #testimonials-grid {
+    grid-template-columns: 1fr !important;
+  }
+  #testimonials-grid > *:nth-child(3) {
+    grid-column: span 1 !important;
+    max-width: 100% !important;
+  }
 }

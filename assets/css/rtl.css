@@ -19,7 +19,7 @@
 [dir="rtl"] .product-card .card-inner,
 [dir="rtl"] .product-card .card-inner > *,
 [dir="rtl"] .product-title,
-[dir="rtl"] .blog-card h3,
+/* .blog-card h3 is centred in both directions now — see style.css */
 [dir="rtl"] .tile-body h3,
 [dir="rtl"] .section-head-split h2,
 [dir="rtl"] .section-head-split .subtext,
@@ -124,3 +124,43 @@
 [dir="rtl"] .promo-flag { left: auto; right: var(--space-4); }
 [dir="rtl"] .rail-btn .ph-arrow-left,
 [dir="rtl"] .rail-btn .ph-arrow-right { transform: scaleX(-1); }
+
+[dir="rtl"] .hero-content.centered .hero-lede {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+[dir="rtl"] .split-body.centered .subtext {
+  margin-left: auto;
+  margin-right: auto;
+}
+/* This file loads after style.css, so the `text-align: right` rules above tie
+   on specificity and win — the centred variants have to restate themselves. */
+[dir="rtl"] .split-body.centered h2,
+[dir="rtl"] .newsletter-inner.centered h2 { text-align: center; }
+
+/* The generic .section-head-split rules above force right alignment, and the
+   blanket .subtext rule repins its margin — the centred variant reclaims both. */
+[dir="rtl"] .section-head-split.centered h2,
+[dir="rtl"] .section-head-split.centered .subtext { text-align: center; }
+[dir="rtl"] .section-head-split.centered .subtext {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* The generic .promo-body rules above force right alignment — the centred
+   variant has to win them back. */
+[dir="rtl"] .promo-body.centered h2 { text-align: center; }
+[dir="rtl"] .promo-body.centered .subtext {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+[dir="rtl"] .quote-author span {
+  text-align: right;
+}
+
+[dir="rtl"] .newsletter-inner.centered .subtext {
+  margin-left: auto;
+  margin-right: auto;
+}
