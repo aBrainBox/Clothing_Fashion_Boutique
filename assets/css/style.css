@@ -12,12 +12,16 @@
   --color-border: #E0DACE;
   --color-hairline: rgba(20, 17, 14, 0.12);
   --color-text: #1B1815;
-  --color-text-muted: #6F675D;
+  --color-text-muted: #5E574D;
   --color-ink-inverse: #FBFAF7;
 
   /* Accent — aged brass, not costume gold */
   --color-accent: #9A7B4B;
   --color-accent-soft: #C4A876;
+  /* The brass reads as decoration at 3.8:1. Small copy that has to be *read* —
+     sale prices above all — uses this darker cut instead, which clears 4.5:1
+     on both the page and the surface tone. */
+  --color-accent-text: #7E633C;
   --color-accent-wash: rgba(154, 123, 75, 0.10);
 
   --color-error: #A93B33;
@@ -90,11 +94,13 @@
   --color-border: #2A2620;
   --color-hairline: rgba(245, 242, 236, 0.14);
   --color-text: #EDE8E0;
-  --color-text-muted: #948C81;
+  --color-text-muted: #ADA398;
   --color-ink-inverse: #0C0B09;
 
   --color-accent: #C4A876;
   --color-accent-soft: #DCC79B;
+  /* Already 8.6:1 on the dark page — no darker cut needed here. */
+  --color-accent-text: var(--color-accent);
   --color-accent-wash: rgba(196, 168, 118, 0.12);
 
   --color-overlay: rgba(0, 0, 0, 0.72);
@@ -249,7 +255,7 @@ p { margin-bottom: var(--space-2); }
   gap: var(--space-1);
   color: var(--color-text);
 }
-.price-sale { color: var(--color-accent); font-weight: 500; }
+.price-sale { color: var(--color-accent-text); font-weight: 500; }
 .price-original { text-decoration: line-through; color: var(--color-text-muted); font-size: var(--text-small); font-weight: 300; }
 
 /* ==========================================================================
@@ -434,9 +440,12 @@ body.scrolled .navbar {
   box-shadow: 0 1px 24px rgba(20, 17, 14, 0.06);
 }
 body.scrolled .navbar .container { height: var(--nav-h-scrolled); }
+/* Scale the mark with the bar: 84px -> 64px is a 0.76 step, so 38px -> 29px. */
+body.scrolled .navbar .logo img { height: 29px; }
 
-/* Transparent-over-hero mode */
-body.nav-overlay:not(.scrolled) .navbar .logo,
+/* Transparent-over-hero mode. The logo is deliberately absent here — it is a
+   solid-gold SVG that reads over hero imagery on its own, and forcing #fff
+   would do nothing to an <img> anyway. */
 body.nav-overlay:not(.scrolled) .navbar .nav-links a,
 body.nav-overlay:not(.scrolled) .navbar .nav-icon,
 body.nav-overlay:not(.scrolled) .navbar .theme-toggle,
@@ -447,25 +456,22 @@ body.nav-overlay:not(.scrolled) .navbar .btn-outline::before { background-color:
 body.nav-overlay:not(.scrolled) .navbar .btn-outline:hover { color: #14110E; }
 body.nav-overlay:not(.scrolled) .navbar .cart-count { background: #fff; color: #14110E; }
 
+/* Logo — a single SVG used at one size everywhere: navbar, drawer and footer.
+   The height lives on the image, not the box, so the scrolled-navbar shrink
+   below scales the mark itself rather than just its container. */
 .logo {
-  font-family: var(--font-display);
-  font-size: 1.65rem;
-  font-weight: 500;
-  color: var(--color-primary);
-  letter-spacing: 0.42em;
-  text-transform: uppercase;
-  line-height: 1;
-  padding-left: 0.42em; /* optical balance for the trailing track */
-  transition: color 0.4s var(--ease-out), opacity 0.4s var(--ease-out);
-  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+  transition: opacity 0.4s var(--ease-out);
+}
+.logo img {
+  height: 38px;
+  width: auto;
+  display: block;
+  transition: height 0.5s var(--ease-out);
 }
 .logo:hover { opacity: 0.68; }
-.logo sup {
-  font-size: 0.32em;
-  letter-spacing: 0.1em;
-  vertical-align: super;
-  color: var(--color-accent);
-}
 
 .nav-links { display: flex; align-items: center; gap: var(--space-5); }
 .nav-links a {
@@ -510,6 +516,32 @@ body.nav-overlay:not(.scrolled) .navbar .nav-links a.active { color: #fff; }
 .nav-icon:hover, .theme-toggle:hover, .rtl-toggle:hover, .hamburger:hover {
   color: var(--color-accent);
   transform: translateY(-1px);
+}
+
+/* Telegram-style theme toggle -----------------------------------------------
+   Sun and moon are the same disc. Going dark, the disc swells while the mask
+   circle slides in from the right to bite a crescent out of it, and the beams
+   rotate away. The bite is delayed so the growth reads first. */
+.theme-icon { width: 22px; height: 22px; display: block; }
+.theme-icon .sun {
+  transform-origin: center;
+  transition: transform 0.5s cubic-bezier(0.5, 1.25, 0.75, 1.25);
+}
+.theme-icon .sun-beams {
+  transform-origin: center;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  transition: transform 0.5s cubic-bezier(0.5, 1.5, 0.75, 1.25),
+              opacity 0.5s var(--ease-out);
+}
+.theme-icon .moon-mask circle { transition: transform 0.25s cubic-bezier(0, 0, 0, 1); }
+
+[data-theme="dark"] .theme-icon .sun { transform: scale(1.75); }
+[data-theme="dark"] .theme-icon .sun-beams { opacity: 0; transform: rotateZ(-25deg); }
+[data-theme="dark"] .theme-icon .moon-mask circle {
+  transform: translateX(-7px);
+  transition-delay: 0.25s;
+  transition-duration: 0.5s;
 }
 .cart-count {
   position: absolute;
@@ -1041,6 +1073,9 @@ body.has-announcement .hero:first-of-type { padding-top: calc(var(--nav-h) + var
 
 .product-category {
   font-size: 0.625rem;
+  /* 10px tracked caps at the 350 body weight have very little stroke on screen,
+     so they read fainter than their measured ratio. 500 gives them body. */
+  font-weight: 500;
   color: var(--color-text-muted);
   text-transform: uppercase;
   letter-spacing: var(--track-eyebrow);
@@ -1076,15 +1111,16 @@ body.has-announcement .hero:first-of-type { padding-top: calc(var(--nav-h) + var
 }
 .size-guide-btn {
   font-size: var(--text-micro);
+  font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-text-muted);
   cursor: pointer;
   padding-bottom: 2px;
-  border-bottom: 1px solid var(--color-hairline);
+  border-bottom: 1px solid var(--color-border);
   transition: color 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
 }
-.size-guide-btn:hover { color: var(--color-accent); border-color: var(--color-accent); }
+.size-guide-btn:hover { color: var(--color-accent-text); border-color: var(--color-accent-text); }
 
 /* Cards that carry no explicit .card-media wrapper still get a clean hover */
 @media (hover: none) {
@@ -1256,20 +1292,33 @@ body.has-announcement .hero:first-of-type { padding-top: calc(var(--nav-h) + var
   color: var(--color-text-muted);
 }
 
-/* Dark band section */
+/* Dark band section
+   The band paints itself in --color-primary, which INVERTS with the theme: a
+   near-black band in light mode, a near-white one in dark mode. Everything
+   inside therefore has to be expressed against that, never as a literal light
+   value — hardcoded rgba(251,250,247,…) reads 18:1 on the dark band and 1.07:1
+   on the light one, i.e. invisible. --band-ink flips with the band; --band-accent
+   needs a deeper gold once the band goes light, since accent-soft only lightens. */
 .band-dark {
   background: var(--color-primary);
   color: var(--color-ink-inverse);
+  --band-ink: var(--color-ink-inverse);
+  --band-accent: var(--color-accent-soft);
 }
+[data-theme="dark"] .band-dark { --band-accent: #7A5F39; }
+
 .band-dark h2, .band-dark h3, .band-dark h4 { color: var(--color-ink-inverse); }
-.band-dark .subtext { color: rgba(251, 250, 247, 0.66); }
-.band-dark .eyebrow { color: var(--color-accent-soft); }
-.band-dark .btn-outline { color: var(--color-ink-inverse); border-color: rgba(251, 250, 247, 0.35); }
+.band-dark .subtext { color: color-mix(in srgb, var(--band-ink) 66%, transparent); }
+.band-dark .eyebrow { color: var(--band-accent); }
+.band-dark .btn-outline {
+  color: var(--color-ink-inverse);
+  border-color: color-mix(in srgb, var(--band-ink) 35%, transparent);
+}
 .band-dark .btn-outline::before { background-color: var(--color-ink-inverse); }
 .band-dark .btn-outline:hover { color: var(--color-primary); border-color: var(--color-ink-inverse); }
-.band-dark .stat-line { border-top-color: rgba(251, 250, 247, 0.2); }
+.band-dark .stat-line { border-top-color: color-mix(in srgb, var(--band-ink) 20%, transparent); }
 .band-dark .stat-line strong { color: var(--color-ink-inverse); }
-.band-dark .stat-line span { color: rgba(251, 250, 247, 0.55); }
+.band-dark .stat-line span { color: color-mix(in srgb, var(--band-ink) 55%, transparent); }
 
 /* ==========================================================================
    Testimonials
@@ -1304,6 +1353,16 @@ body.has-announcement .hero:first-of-type { padding-top: calc(var(--nav-h) + var
   color: var(--color-text);
   margin-bottom: var(--space-4);
 }
+/* Principle cards borrow .quote-card's frame but hold body copy, not a pull
+   quote — so they opt out of the display italic above. Must out-specify
+   `.quote-card p` (0,1,1); a bare `.principle-copy` (0,1,0) loses to it and
+   silently does nothing. Colour is left to the band rule further down. */
+.quote-card .principle-copy {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-style: normal;
+}
+
 .quote-stars { color: var(--color-accent); font-size: 1.15rem; letter-spacing: 0.3em; margin-bottom: var(--space-3); }
 .quote-author {
   margin-top: auto;
@@ -1335,7 +1394,7 @@ body.has-announcement .hero:first-of-type { padding-top: calc(var(--nav-h) + var
   transition: filter 0.55s var(--ease-out);
 }
 .quote-card:hover .quote-avatar { filter: grayscale(0) contrast(1); }
-.band-dark .quote-author { border-top-color: rgba(251, 250, 247, 0.18); }
+.band-dark .quote-author { border-top-color: color-mix(in srgb, var(--band-ink) 18%, transparent); }
 
 /* ==========================================================================
    Newsletter
@@ -1648,7 +1707,8 @@ tbody tr:hover, tr:hover { background: var(--color-surface); }
   text-transform: uppercase;
   color: var(--color-text-muted);
 }
-.footer-col .logo { display: inline-block; margin-bottom: var(--space-3); }
+/* Spacing only — the size comes from .logo so the footer mark matches the header. */
+.footer-col .logo { display: inline-flex; margin-bottom: var(--space-3); }
 .footer-links li { margin-bottom: var(--space-2); }
 .footer-links a, .footer-links button {
   color: var(--color-text-muted);
@@ -1874,11 +1934,19 @@ tbody tr:hover, tr:hover { background: var(--color-surface); }
   color: rgba(255,255,255,0.65);
 }
 
-/* Dark band variants */
-.band-dark .quote-card { border-color: rgba(251, 250, 247, 0.16); }
-.band-dark .quote-card:hover { background: rgba(251, 250, 247, 0.04); border-color: rgba(251, 250, 247, 0.28); }
+/* Dark band variants — see the --band-ink note on .band-dark */
+/* Quote text defaults to --color-text, i.e. the *page* ink. On a band painted
+   in --color-primary that is wrong in BOTH themes: dark ink on the dark band,
+   light ink on the light one. Either way it disappears. */
+.band-dark .quote-card blockquote,
+.band-dark .quote-card p { color: color-mix(in srgb, var(--band-ink) 82%, transparent); }
+.band-dark .quote-card { border-color: color-mix(in srgb, var(--band-ink) 16%, transparent); }
+.band-dark .quote-card:hover {
+  background: color-mix(in srgb, var(--band-ink) 4%, transparent);
+  border-color: color-mix(in srgb, var(--band-ink) 28%, transparent);
+}
 .band-dark .quote-card .quote-mark {
-  color: var(--color-accent-soft);
+  color: var(--band-accent);
   opacity: 0.85;
   font-size: 1.5rem;
   line-height: 1;
@@ -1887,7 +1955,7 @@ tbody tr:hover, tr:hover { background: var(--color-surface); }
   letter-spacing: 0.08em;
 }
 .band-dark .link-arrow { color: var(--color-ink-inverse); }
-.band-dark .link-arrow:hover { color: var(--color-accent-soft); }
+.band-dark .link-arrow:hover { color: var(--band-accent); }
 
 /* ==========================================================================
    Motion
@@ -2030,7 +2098,6 @@ tbody tr:hover, tr:hover { background: var(--color-surface); }
 }
 
 @media (max-width: 480px) {
-  .logo { font-size: 1.3rem; letter-spacing: 0.3em; padding-left: 0.3em; }
   .btn { padding: 1em 1.9em; }
   .hero-actions { flex-direction: column; align-items: stretch; }
   .hero-actions .btn { width: 100%; }
@@ -2062,6 +2129,48 @@ tbody tr:hover, tr:hover { background: var(--color-surface); }
   .auth-aside .checkbox-group { gap: var(--space-1); }
   .auth-aside .checkbox-group label { font-size: 0.8125rem; }
   .auth-aside a { white-space: nowrap; }
+}
+
+/* ==========================================================================
+   Back to top
+   Sits below the drawer (1500) and modal (2000) so it never floats over them,
+   and clears the toast, which is centred rather than tucked in the corner.
+   `inset-inline-end` mirrors it with the page in RTL.
+   ========================================================================== */
+.back-to-top {
+  position: fixed;
+  bottom: var(--space-4);
+  inset-inline-end: var(--space-4);
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  font-size: 1.15rem;
+  color: var(--color-ink-inverse);
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  box-shadow: var(--shadow-lift);
+  cursor: pointer;
+  /* Hidden until scrolled — and out of the tab order while hidden, so it is
+     not a focus stop that goes nowhere. */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out),
+              visibility 0.4s, background-color 0.35s var(--ease-out),
+              color 0.35s var(--ease-out);
+}
+.back-to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+.back-to-top:hover {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-ink-inverse);
+}
+
+@media (max-width: 480px) {
+  .back-to-top { width: 40px; height: 40px; bottom: var(--space-3); inset-inline-end: var(--space-3); }
 }
 
 /* `hidden` must win over the component `display` values below — several of the
@@ -2991,6 +3100,16 @@ select.form-control option { background: var(--color-secondary); color: var(--co
     order: -1 !important; /* Forces text to display above the image */
   }
 }
+
+/* Contact: centre only the eyebrow + heading pair in each column. The map,
+   address block, social row and form fields beneath stay left-aligned, so
+   `.split-body.centered` would be too blunt here.
+   The eyebrow is inline-flex, so it shrink-wraps and sits wherever the parent's
+   text-align puts it — making it block-level is what lets justify-content
+   actually centre it. Id-scoped so both rules out-specify the `text-align: left`
+   defaults in style.css *and* the right-align rules in rtl.css. */
+#contact-split .eyebrow.centered { display: flex; }
+#contact-split h2.heading-centered { text-align: center; }
 
 /* Contact: map and enquiry form side by side on 1024/1440, stacked on 768/360.
    Store block first in the DOM, so the stacked order needs no reorder. */

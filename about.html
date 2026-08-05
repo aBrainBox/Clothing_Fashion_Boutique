@@ -8,6 +8,7 @@
   <meta name="description"
     content="The story behind Aura — a modern luxury maison built on restraint, traceable materials and slow production.">
   <meta name="theme-color" content="#14110E">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +31,7 @@
 
   <aside class="drawer" aria-label="Mobile navigation">
     <div class="drawer-header">
-      <span class="logo">Aura</span>
+      <span class="logo"><img src="assets/images/aura-logo.svg" alt="Aura"></span>
       <button class="drawer-close" aria-label="Close menu"><i class="ph ph-x"></i></button>
     </div>
     <nav class="drawer-links">
@@ -55,7 +56,7 @@
   <!-- Navbar -->
   <header class="navbar">
     <div class="container">
-      <a href="index.html" class="logo">Aura</a>
+      <a href="index.html" class="logo"><img src="assets/images/aura-logo.svg" alt="Aura"></a>
       <nav class="nav-links" aria-label="Primary">
         <a href="index.html">Home</a>
         <a href="home2.html">Home2</a>
@@ -210,24 +211,21 @@
           <div class="quote-card" data-reveal>
             <div class="quote-mark" aria-hidden="true">01</div>
             <h4>Material Honesty</h4>
-            <p
-              style="font-style:normal; font-family:var(--font-body); font-size:var(--text-body); color:rgba(251,250,247,0.7);">
+            <p class="principle-copy">
               Every fibre is traceable to its mill. If we cannot name the source, we do not use it.
             </p>
           </div>
           <div class="quote-card" data-reveal style="--reveal-delay:1">
             <div class="quote-mark" aria-hidden="true">02</div>
             <h4>Small Runs</h4>
-            <p
-              style="font-style:normal; font-family:var(--font-body); font-size:var(--text-body); color:rgba(251,250,247,0.7);">
+            <p class="principle-copy">
               We produce in limited quantities and restock rarely. Scarcity is a consequence, not a tactic.
             </p>
           </div>
           <div class="quote-card" data-reveal style="--reveal-delay:2">
             <div class="quote-mark" aria-hidden="true">03</div>
             <h4>Built to Be Repaired</h4>
-            <p
-              style="font-style:normal; font-family:var(--font-body); font-size:var(--text-body); color:rgba(251,250,247,0.7);">
+            <p class="principle-copy">
               Complimentary alterations and repairs, for as long as you own the piece.
             </p>
           </div>
@@ -255,7 +253,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <a href="index.html" class="logo">Aura</a>
+          <a href="index.html" class="logo"><img src="assets/images/aura-logo.svg" alt="Aura"></a>
           <p class="footer-about">Redefining modern elegance with curated pieces for the contemporary wardrobe. Designed
             in Milan, made across Europe.</p>
           <div class="footer-social">
@@ -321,6 +319,8 @@
   </div>
 
   <div class="toast" role="status" aria-live="polite"><i class="ph ph-check-circle"></i><span></span></div>
+  <button class="back-to-top" type="button" aria-label="Back to top"><i class="ph ph-arrow-up"></i></button>
+
 
   <script src="assets/js/main.js"></script>
   <script src="assets/js/cart.js"></script>

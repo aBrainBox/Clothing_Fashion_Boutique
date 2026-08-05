@@ -32,23 +32,51 @@ document.addEventListener('DOMContentLoaded', () => {
   let currentTheme = savedTheme || (prefersDark ? 'dark' : 'light');
   document.documentElement.setAttribute('data-theme', currentTheme);
 
-  const updateThemeIcon = (theme) => {
+  /* Telegram-style sun/moon morph. One drawing, not two icons: the disc grows
+     while a masked "bite" slides across it to carve the crescent, and the beams
+     spin out. That means the markup is injected once and CSS animates it off
+     [data-theme] — re-writing innerHTML per click would kill the transition
+     halfway and the thing would just pop between states. */
+  const themeIcon = (maskId) => `
+    <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <mask class="moon-mask" id="${maskId}">
+        <rect x="0" y="0" width="100%" height="100%" fill="white" />
+        <circle cx="24" cy="10" r="6" fill="black" />
+      </mask>
+      <circle class="sun" cx="12" cy="12" r="6" fill="currentColor" mask="url(#${maskId})" />
+      <g class="sun-beams" stroke="currentColor">
+        <line x1="12" y1="1" x2="12" y2="3" />
+        <line x1="12" y1="21" x2="12" y2="23" />
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+        <line x1="1" y1="12" x2="3" y2="12" />
+        <line x1="21" y1="12" x2="23" y2="12" />
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+      </g>
+    </svg>`;
+
+  // Each mask needs its own id — pages carry several toggles (navbar, drawer),
+  // and duplicate ids would point every SVG at the first mask on the page.
+  themeToggles.forEach((toggle, i) => {
+    toggle.innerHTML = themeIcon(`theme-moon-mask-${i}`);
+  });
+
+  const updateThemeState = (theme) => {
     themeToggles.forEach(toggle => {
-      toggle.innerHTML = theme === 'dark'
-        ? '<i class="ph ph-sun"></i>'
-        : '<i class="ph ph-moon"></i>';
       toggle.setAttribute('aria-pressed', theme === 'dark');
+      toggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
     });
   };
 
-  updateThemeIcon(currentTheme);
+  updateThemeState(currentTheme);
 
   themeToggles.forEach(toggle => {
     toggle.addEventListener('click', () => {
       currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', currentTheme);
       localStorage.setItem('theme', currentTheme);
-      updateThemeIcon(currentTheme);
+      updateThemeState(currentTheme);
     });
   });
 
@@ -109,8 +137,30 @@ document.addEventListener('DOMContentLoaded', () => {
   const setScrollState = () => {
     document.body.classList.toggle('scrolled', window.scrollY > 24);
   };
-  setScrollState();
-  window.addEventListener('scroll', setScrollState, { passive: true });
+  /* ==========================================================================
+     Back to top
+     ========================================================================== */
+  const backToTop = document.querySelector('.back-to-top');
+
+  const setScroll = () => {
+    setScrollState();
+    if (backToTop) {
+      const show = window.scrollY > window.innerHeight * 0.6;
+      backToTop.classList.toggle('show', show);
+      // Keep it out of the tab order while it is invisible.
+      backToTop.tabIndex = show ? 0 : -1;
+    }
+  };
+
+  if (backToTop) {
+    backToTop.tabIndex = -1;
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    });
+  }
+
+  setScroll();
+  window.addEventListener('scroll', setScroll, { passive: true });
 
   /* ==========================================================================
      Reveal on scroll

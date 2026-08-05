@@ -13,7 +13,7 @@
 [dir="rtl"] .newsletter-inner .subtext,
 [dir="rtl"] .footer-about { margin-left: auto; margin-right: 0; }
 
-[dir="rtl"] .logo { padding-left: 0; padding-right: 0.42em; }
+/* The logo is an image now — it has no optical track to rebalance in RTL. */
 
 /* Product cards ------------------------------------------------------------ */
 [dir="rtl"] .product-card .card-inner,

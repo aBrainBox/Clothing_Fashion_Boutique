@@ -6,6 +6,7 @@
   <title>Aura | Contact</title>
   <meta name="description" content="Speak with an Aura client advisor, book an appointment, or visit the flagship store.">
   <meta name="theme-color" content="#14110E">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +26,7 @@
 
   <aside class="drawer" aria-label="Mobile navigation">
     <div class="drawer-header">
-      <span class="logo">Aura</span>
+      <span class="logo"><img src="assets/images/aura-logo.svg" alt="Aura"></span>
       <button class="drawer-close" aria-label="Close menu"><i class="ph ph-x"></i></button>
     </div>
     <nav class="drawer-links">
@@ -49,7 +50,7 @@
 
   <header class="navbar">
     <div class="container">
-      <a href="index.html" class="logo">Aura</a>
+      <a href="index.html" class="logo"><img src="assets/images/aura-logo.svg" alt="Aura"></a>
       <nav class="nav-links" aria-label="Primary">
         <a href="index.html">Home</a>
         <a href="home2.html">Home2</a>
@@ -114,8 +115,8 @@
 
         <!-- Store -->
         <div class="split-body" data-reveal>
-          <span class="eyebrow">Visit</span>
-          <h2 style="text-align:left">The Flagship</h2>
+          <span class="eyebrow centered">Visit</span>
+          <h2 class="heading-centered">The Flagship</h2>
           <div class="map-frame">
             <iframe
               title="Aura flagship store location"
@@ -136,17 +137,25 @@
             <div>
               <h4>Opening Hours</h4>
               <p style="color: var(--color-text-muted);">
-                Monday – Saturday: 10:00 – 20:00<br>
-                Sunday: 11:00 – 18:00
+                Monday – Saturday: 10:00 AM – 8:00 PM<br>
+                Sunday: 11:00 AM – 6:00 PM
               </p>
+            </div>
+            <div>
+              <h4>Follow Us</h4>
+              <div class="footer-social" style="margin-top: var(--space-2);">
+                <a href="#" aria-label="Aura on Instagram"><i class="ph ph-instagram-logo"></i></a>
+                <a href="#" aria-label="Aura on Pinterest"><i class="ph ph-pinterest-logo"></i></a>
+                <a href="#" aria-label="Aura on LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+              </div>
             </div>
           </div>
         </div>
 
         <!-- Enquiry form -->
         <div class="form-panel" data-reveal style="--reveal-delay:1">
-          <span class="eyebrow">Write to Us</span>
-          <h2 style="text-align:left">Send an Enquiry</h2>
+          <span class="eyebrow centered">Write to Us</span>
+          <h2 class="heading-centered">Send an Enquiry</h2>
           <p class="subtext" style="text-align:left; margin:0 0 var(--space-5)">Our team will get back to you within 24 hours.</p>
 
           <!-- Formspree placeholder action -->
@@ -202,7 +211,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <a href="index.html" class="logo">Aura</a>
+          <a href="index.html" class="logo"><img src="assets/images/aura-logo.svg" alt="Aura"></a>
           <p class="footer-about">Redefining modern elegance with curated pieces for the contemporary wardrobe. Designed in Milan, made across Europe.</p>
           <div class="footer-social">
             <a href="#" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
@@ -267,6 +276,8 @@
   </div>
 
   <div class="toast" role="status" aria-live="polite"><i class="ph ph-check-circle"></i><span></span></div>
+  <button class="back-to-top" type="button" aria-label="Back to top"><i class="ph ph-arrow-up"></i></button>
+
 
   <script src="assets/js/main.js"></script>
   <script src="assets/js/cart.js"></script>
