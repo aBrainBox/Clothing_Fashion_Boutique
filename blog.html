@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura | The Journal</title>
+  <meta name="description" content="Style notes, editorial shoots and dispatches from the Aura atelier.">
+  <meta name="theme-color" content="#14110E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body class="has-announcement nav-overlay">
+
+  <!-- Announcement -->
+  <div class="sale-banner">
+    <p>The Summer Edit — Up to 50% off select styles <a href="shop.html">Shop Now</a></p>
+  </div>
+
+  <div class="drawer-overlay"></div>
+
+  <aside class="drawer" aria-label="Mobile navigation">
+    <div class="drawer-header">
+      <span class="logo">Aura</span>
+      <button class="drawer-close" aria-label="Close menu"><i class="ph ph-x"></i></button>
+    </div>
+    <nav class="drawer-links">
+      <a href="index.html">Home</a>
+      <a href="home2.html">Home2</a>
+      <a href="about.html">About</a>
+      <a href="shop.html">Shop</a>
+      <a href="blog.html" class="active">Blog</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="drawer-actions">
+      <div class="drawer-utility">
+        <button class="rtl-toggle" aria-label="Toggle text direction"></button>
+        <button class="theme-toggle" aria-label="Toggle theme"></button>
+        <span class="drawer-meta">Appearance &amp; Direction</span>
+      </div>
+      <a href="login.html" class="btn btn-outline btn-full">Login</a>
+      <p class="drawer-meta">Client Care — +1 800 555 0199</p>
+    </div>
+  </aside>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">Aura</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="home2.html">Home2</a>
+        <a href="about.html">About</a>
+        <a href="shop.html">Shop</a>
+        <a href="blog.html" class="active">Blog</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="rtl-toggle" aria-label="Toggle text direction"></button>
+        <button class="theme-toggle" aria-label="Toggle dark mode"></button>
+        <button class="nav-icon cart-btn" aria-label="Shopping bag">
+          <i class="ph ph-handbag-simple"></i><span class="cart-count">0</span>
+        </button>
+        <a href="login.html" class="btn btn-sm btn-outline desk-only">Login</a>
+        <button class="hamburger" aria-label="Open menu"><i class="ph ph-list"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <header class="page-header header-dark">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a><span>/</span><span>Journal</span>
+        </div>
+        <span class="eyebrow centered" data-reveal>Dispatches</span>
+        <h1 data-reveal style="--reveal-delay:1">The Journal</h1>
+        <p class="subtext" data-reveal style="--reveal-delay:2">Style notes, editorial shoots and quiet observations from the atelier.</p>
+      </div>
+    </header>
+
+    <section class="container" style="padding-top:0">
+
+      <!-- Featured -->
+      <article class="feature-post split" data-reveal>
+        <a href="blog-single.html" class="split-media">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80" alt="Velvet and silk editorial" loading="lazy">
+        </a>
+        <div class="split-body">
+          <div class="blog-meta">Editorial · 12 October 2026 · 6 min read</div>
+          <a href="blog-single.html"><h2 style="text-align:left">The New Evening Standard: Velvet &amp; Silk</h2></a>
+          <p class="subtext">
+            Our latest editorial sets heavy velvet against weightless silk — an argument
+            for contrast as the quietest form of drama.
+          </p>
+          <a href="blog-single.html" class="link-arrow">Read the Article <i class="ph ph-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <hr class="rule" style="margin: var(--space-12) 0 var(--space-8)">
+
+      <div class="grid grid-3">
+
+        <article class="card blog-card" data-reveal>
+          <a href="blog-single.html" class="card-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80" alt="Monochrome styling" loading="lazy">
+          </a>
+          <div class="card-inner">
+            <div class="blog-meta">Style Guide · 28 September 2026</div>
+            <a href="blog-single.html"><h3>Mastering the Monochrome Look</h3></a>
+            <p style="color:var(--color-text-muted); font-size:var(--text-small)">One colour, three textures, and why the eye reads it as expensive.</p>
+          </div>
+        </article>
+
+        <article class="card blog-card" data-reveal style="--reveal-delay:1">
+          <a href="blog-single.html" class="card-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1485462537746-965f33f7f6a7?auto=format&fit=crop&w=800&q=80" alt="Inside the atelier" loading="lazy">
+          </a>
+          <div class="card-inner">
+            <div class="blog-meta">Behind the Scenes · 15 September 2026</div>
+            <a href="blog-single.html"><h3>Inside the Atelier: Crafting the Wool Blazer</h3></a>
+            <p style="color:var(--color-text-muted); font-size:var(--text-small)">Thirty-eight hours, one cutter, and a canvas front nobody will ever see.</p>
+          </div>
+        </article>
+
+        <article class="card blog-card" data-reveal style="--reveal-delay:2">
+          <a href="blog-single.html" class="card-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=800&q=80" alt="Fabric sourcing" loading="lazy">
+          </a>
+          <div class="card-inner">
+            <div class="blog-meta">Materials · 2 September 2026</div>
+            <a href="blog-single.html"><h3>Where the Cashmere Actually Comes From</h3></a>
+            <p style="color:var(--color-text-muted); font-size:var(--text-small)">A short account of a long drive, and the mill at the end of it.</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+      <div class="newsletter-media">
+        <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=2000&q=80" alt="" loading="lazy">
+      </div>
+      <div class="container">
+        <div class="newsletter-inner" data-reveal>
+          <span class="eyebrow">The Letter</span>
+          <h2>Read us first</h2>
+          <p class="subtext">Two letters a month — new writing, private previews and nothing else.</p>
+          <form class="newsletter-form" data-validate novalidate>
+            <input type="email" class="form-control" placeholder="Enter your email address" aria-label="Email address" required>
+            <button type="submit" class="btn btn-light">Subscribe</button>
+          </form>
+          <p class="newsletter-note">Unsubscribe at any time.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="logo">Aura</a>
+          <p class="footer-about">Redefining modern elegance with curated pieces for the contemporary wardrobe. Designed in Milan, made across Europe.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="ph ph-pinterest-logo"></i></a>
+            <a href="#" aria-label="YouTube"><i class="ph ph-youtube-logo"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul class="footer-links">
+            <li><a href="shop.html?gender=women">Women's Edit</a></li>
+            <li><a href="shop.html?gender=men">Men's Edit</a></li>
+            <li><a href="shop.html?occasion=formal">Evening Wear</a></li>
+            <li><a href="shop.html?occasion=casual">Everyday Casual</a></li>
+            <li><a href="shop.html#new">New Arrivals</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Client Care</h4>
+          <ul class="footer-links">
+            <li><button class="size-guide-btn" data-garment-type="tops">Size Guide</button></li>
+            <li><a href="#">Shipping &amp; Returns</a></li>
+            <li><a href="contact.html">Enquiries</a></li>
+            <li><a href="contact.html">Book an Appointment</a></li>
+            <li><a href="contact.html">Store Locator</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>The Maison</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">Our Story</a></li>
+            <li><a href="blog.html">Journal</a></li>
+            <li><a href="home2.html">Editorial</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="login.html">Account</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Aura Fashion — Milan · Paris · New York</span>
+        <nav>
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Accessibility</a>
+        </nav>
+        <div class="footer-pay" aria-label="Accepted payment methods">
+          <i class="ph ph-credit-card"></i>
+          <i class="ph ph-apple-logo"></i>
+          <i class="ph ph-google-logo"></i>
+          <i class="ph ph-paypal-logo"></i>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" aria-label="Close modal"><i class="ph ph-x"></i></button>
+      <div class="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" role="status" aria-live="polite"><i class="ph ph-check-circle"></i><span></span></div>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/shop.js"></script>
+</body>
+</html>

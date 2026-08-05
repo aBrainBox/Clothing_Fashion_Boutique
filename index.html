@@ -1,1 +1,533 @@
-test
+<!DOCTYPE html>
+<html lang="en" data-theme="light" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura | Luxury Fashion Maison</title>
+  <meta name="description" content="Aura is a modern luxury maison. Discover ready-to-wear, tailoring and accessories for women and men — curated by occasion, made to be lived in.">
+  <meta name="theme-color" content="#14110E">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+
+  <!-- Icons (Phosphor) -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <!-- Google Analytics Placeholder -->
+  <!-- GA_TAG -->
+
+  <!-- JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "Aura Fashion",
+    "image": "https://images.unsplash.com/photo-1490481651871-ab68de25d43d",
+    "description": "Modern luxury ready-to-wear, tailoring and accessories.",
+    "telephone": "+1-800-555-0199"
+  }
+  </script>
+</head>
+<body class="has-announcement nav-overlay">
+
+  <!-- Announcement -->
+  <div class="sale-banner">
+    <p>The Summer Edit — Up to 50% off select styles <a href="shop.html">Shop Now</a></p>
+  </div>
+
+  <!-- Drawer Overlay -->
+  <div class="drawer-overlay"></div>
+
+  <!-- Mobile Drawer -->
+  <aside class="drawer" aria-label="Mobile navigation">
+    <div class="drawer-header">
+      <span class="logo">Aura</span>
+      <button class="drawer-close" aria-label="Close menu"><i class="ph ph-x"></i></button>
+    </div>
+    <nav class="drawer-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="home2.html">Home2</a>
+      <a href="about.html">About</a>
+      <a href="shop.html">Shop</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="drawer-actions">
+      <div class="drawer-utility">
+        <button class="rtl-toggle" aria-label="Toggle text direction"></button>
+        <button class="theme-toggle" aria-label="Toggle theme"></button>
+        <span class="drawer-meta">Appearance &amp; Direction</span>
+      </div>
+      <a href="login.html" class="btn btn-outline btn-full">Login</a>
+      <p class="drawer-meta">Client Care — +1 800 555 0199</p>
+    </div>
+  </aside>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">Aura</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html" class="active">Home</a>
+        <a href="home2.html">Home2</a>
+        <a href="about.html">About</a>
+        <a href="shop.html">Shop</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="rtl-toggle" aria-label="Toggle text direction"></button>
+        <button class="theme-toggle" aria-label="Toggle dark mode"></button>
+        <button class="nav-icon cart-btn" aria-label="Shopping bag">
+          <i class="ph ph-handbag-simple"></i><span class="cart-count">0</span>
+        </button>
+        <a href="login.html" class="btn btn-sm btn-outline desk-only">Login</a>
+        <button class="hamburger" aria-label="Open menu"><i class="ph ph-list"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ==================== HERO ==================== -->
+    <section class="hero light-text">
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=2400" alt="Aura Autumn Winter campaign" fetchpriority="high">
+      </div>
+      <div class="hero-overlay scrim-left"></div>
+
+      <div class="hero-content">
+        <div class="hero-inner">
+          <span class="eyebrow" data-reveal>Autumn / Winter MMXXVI</span>
+
+          <h1 class="display reveal-lines">
+            <span class="line"><span style="--line:0">Redefining</span></span>
+            <span class="line"><span style="--line:1"><em class="italic-accent">Modern</em></span></span>
+            <span class="line"><span style="--line:2">Elegance</span></span>
+          </h1>
+
+          <p class="subtext hero-lede" data-reveal style="--reveal-delay:3">
+            A collection built on restraint — considered proportions, honest materials
+            and tailoring meant to outlast the season it was made for.
+          </p>
+
+          <div class="hero-actions" data-reveal="fade">
+            <a href="shop.html" class="btn btn-light">Explore the Collection <i class="ph ph-arrow-right"></i></a>
+            <a href="home2.html" class="btn btn-ghost-light">View Editorial</a>
+          </div>
+
+          <div class="hero-meta" data-reveal="fade">
+            <div><strong>1,200+</strong><span>Pieces Curated</span></div>
+            <div><strong>42</strong><span>Ateliers Worldwide</span></div>
+            <div><strong>4.9</strong><span>Client Rating</span></div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#edit" class="scroll-cue" aria-label="Scroll to content">Scroll</a>
+    </section>
+
+    <!-- ==================== THE PROMISE ==================== -->
+    <!-- Heading sits in a container; the marquee stays full-bleed beneath it. -->
+    <section id="promise" style="padding-bottom:var(--space-8)">
+      <div class="container">
+        <div class="section-header centered" style="margin-bottom:var(--space-6)">
+          <span class="eyebrow centered" data-reveal>The Promise</span>
+          <h2 data-reveal style="--reveal-delay:1">What Every Piece Carries</h2>
+        </div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Hand-finished tailoring</span>
+        <span>Responsibly sourced fibres</span>
+        <span>Made in limited runs</span>
+        <span>Complimentary alterations</span>
+        <span>Hand-finished tailoring</span>
+        <span>Responsibly sourced fibres</span>
+        <span>Made in limited runs</span>
+        <span>Complimentary alterations</span>
+      </div>
+      </div>
+    </section>
+
+    <!-- ==================== CURATED BY OCCASION ==================== -->
+    <section class="container" id="edit">
+      <div class="section-header centered">
+        <span class="eyebrow centered" data-reveal>The Edit</span>
+        <h2 data-reveal style="--reveal-delay:1">Curated by Occasion</h2>
+        <p class="subtext" data-reveal style="--reveal-delay:2">Effortless dressing, organised the way a wardrobe is actually worn.</p>
+      </div>
+
+      <div class="grid grid-3">
+
+        <a href="shop.html?gender=women&occasion=formal" class="tile" data-reveal>
+          <span class="tile-index">01</span>
+          <div class="tile-img">
+            <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=80" alt="Women's evening and formal wear" loading="lazy">
+          </div>
+          <div class="tile-body">
+            <span class="eyebrow no-rule">Women</span>
+            <h3>Evening &amp; Formal</h3>
+            <span class="tile-cta">Discover <i class="ph ph-arrow-up-right"></i></span>
+          </div>
+        </a>
+
+        <a href="shop.html?gender=men&occasion=casual" class="tile" data-reveal style="--reveal-delay:1">
+          <span class="tile-index">02</span>
+          <div class="tile-img">
+            <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=900&q=80" alt="Men's everyday casual wear" loading="lazy">
+          </div>
+          <div class="tile-body">
+            <span class="eyebrow no-rule">Men</span>
+            <h3>Everyday Casual</h3>
+            <span class="tile-cta">Discover <i class="ph ph-arrow-up-right"></i></span>
+          </div>
+        </a>
+
+        <a href="shop.html?gender=women&occasion=athleisure" class="tile" data-reveal style="--reveal-delay:2">
+          <span class="tile-index">03</span>
+          <div class="tile-img">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80" alt="Luxe athleisure" loading="lazy">
+          </div>
+          <div class="tile-body">
+            <span class="eyebrow no-rule">Unisex</span>
+            <h3>Luxe Athleisure</h3>
+            <span class="tile-cta">Discover <i class="ph ph-arrow-up-right"></i></span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ==================== NEW ARRIVALS ==================== -->
+    <section class="container" id="new">
+      <div class="section-head-split" data-reveal>
+        <div>
+          <span class="eyebrow">Just Landed</span>
+          <h2>New Arrivals</h2>
+          <p class="subtext">The latest additions to the permanent collection.</p>
+        </div>
+        <a href="shop.html" class="link-arrow">View All <i class="ph ph-arrow-right"></i></a>
+      </div>
+
+      <div class="grid grid-4 product-grid">
+
+        <article class="card product-card" data-reveal>
+          <div class="card-media">
+            <a href="shop.html" class="card-img-wrapper">
+              <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=800&q=80" alt="Draped Silk Midi Dress" loading="lazy">
+            </a>
+            <span class="product-badge sale">Sale</span>
+            <button class="wishlist" aria-label="Save Draped Silk Midi Dress"><i class="ph ph-heart"></i></button>
+            <div class="quick-add"><button class="quick-add-btn">Add to Bag</button></div>
+          </div>
+          <div class="card-inner">
+            <span class="product-category">Women's Dresses</span>
+            <a href="shop.html"><h3 class="product-title">Draped Silk Midi Dress</h3></a>
+            <div class="price"><span class="price-original">$450</span> <span class="price-sale">$295</span></div>
+            <div class="product-swatches" aria-hidden="true">
+              <span class="swatch" style="background:#1B1815"></span>
+              <span class="swatch" style="background:#B5A48C"></span>
+              <span class="swatch" style="background:#6B3F44"></span>
+            </div>
+            <div class="product-actions">
+              <button class="size-guide-btn" data-garment-type="dresses">Size Guide</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card product-card" data-reveal style="--reveal-delay:1">
+          <div class="card-media">
+            <a href="shop.html" class="card-img-wrapper">
+              <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=80" alt="Tailored Wool Blazer" loading="lazy">
+            </a>
+            <span class="product-badge new">New</span>
+            <button class="wishlist" aria-label="Save Tailored Wool Blazer"><i class="ph ph-heart"></i></button>
+            <div class="quick-add"><button class="quick-add-btn">Add to Bag</button></div>
+          </div>
+          <div class="card-inner">
+            <span class="product-category">Men's Outerwear</span>
+            <a href="shop.html"><h3 class="product-title">Tailored Wool Blazer</h3></a>
+            <div class="price">$520</div>
+            <div class="product-swatches" aria-hidden="true">
+              <span class="swatch" style="background:#2C3038"></span>
+              <span class="swatch" style="background:#5C574E"></span>
+            </div>
+            <div class="product-actions">
+              <button class="size-guide-btn" data-garment-type="tops">Size Guide</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card product-card" data-reveal style="--reveal-delay:2">
+          <div class="card-media">
+            <a href="shop.html" class="card-img-wrapper">
+              <img src="https://images.unsplash.com/photo-1576871337622-98d48d1cf531?auto=format&fit=crop&w=800&q=80" alt="Ribbed Cashmere Sweater" loading="lazy">
+            </a>
+            <button class="wishlist" aria-label="Save Ribbed Cashmere Sweater"><i class="ph ph-heart"></i></button>
+            <div class="quick-add"><button class="quick-add-btn">Add to Bag</button></div>
+          </div>
+          <div class="card-inner">
+            <span class="product-category">Women's Knitwear</span>
+            <a href="shop.html"><h3 class="product-title">Ribbed Cashmere Sweater</h3></a>
+            <div class="price">$380</div>
+            <div class="product-swatches" aria-hidden="true">
+              <span class="swatch" style="background:#E4DACB"></span>
+              <span class="swatch" style="background:#8A8578"></span>
+              <span class="swatch" style="background:#1B1815"></span>
+            </div>
+            <div class="product-actions">
+              <button class="size-guide-btn" data-garment-type="tops">Size Guide</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card product-card" data-reveal style="--reveal-delay:3">
+          <div class="card-media">
+            <a href="shop.html" class="card-img-wrapper">
+              <img src="https://images.unsplash.com/photo-1584273143981-41c073dfe8f8?auto=format&fit=crop&w=800&q=80" alt="Relaxed Pleated Trousers" loading="lazy">
+            </a>
+            <span class="product-badge new">New</span>
+            <button class="wishlist" aria-label="Save Relaxed Pleated Trousers"><i class="ph ph-heart"></i></button>
+            <div class="quick-add"><button class="quick-add-btn">Add to Bag</button></div>
+          </div>
+          <div class="card-inner">
+            <span class="product-category">Men's Bottoms</span>
+            <a href="shop.html"><h3 class="product-title">Relaxed Pleated Trousers</h3></a>
+            <div class="price">$210</div>
+            <div class="product-swatches" aria-hidden="true">
+              <span class="swatch" style="background:#3A3730"></span>
+              <span class="swatch" style="background:#C6B79C"></span>
+            </div>
+            <div class="product-actions">
+              <button class="size-guide-btn" data-garment-type="bottoms">Size Guide</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ==================== ATELIER / CRAFT ==================== -->
+    <section class="container">
+      <div class="split">
+        <div class="split-media split-media-stack" data-reveal>
+          <img class="stack-back" src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=1000&q=80" alt="Inside the Aura atelier" loading="lazy">
+          <img class="stack-front" src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=700&q=80" alt="Fabric detail" loading="lazy">
+        </div>
+        <div class="split-body" data-reveal style="--reveal-delay:1">
+          <span class="eyebrow">The Atelier</span>
+          <h2>Made slowly,<br>worn for years</h2>
+          <p class="subtext">
+            Every Aura piece begins as a paper pattern and ends in the hands of a cutter who has
+            spent a decade on the same bench. We produce in small runs, from mills we can name,
+            because clothes made without hurry simply last longer.
+          </p>
+          <a href="about.html" class="link-arrow">Our Story <i class="ph ph-arrow-right"></i></a>
+
+          <div class="stat-line">
+            <div><strong>12</strong><span>Partner Mills</span></div>
+            <div><strong>38</strong><span>Hours per Coat</span></div>
+            <div><strong>100%</strong><span>Traceable Fibre</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EVENING EDIT (DARK BAND) ==================== -->
+    <section class="band-dark">
+      <div class="container split">
+        <div class="split-media" data-reveal>
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=80" alt="Evening wear editorial" loading="lazy">
+        </div>
+        <div class="split-body" data-reveal style="--reveal-delay:1">
+          <span class="eyebrow">Chapter II</span>
+          <h2>The Evening Edit</h2>
+          <p class="subtext">
+            Silk crêpe, liquid velvet and precise tailoring for the nights you'll remember.
+            A tightly edited capsule of twenty-four pieces, released once a year.
+          </p>
+          <a href="shop.html?occasion=formal" class="btn btn-outline">Shop Evening Wear <i class="ph ph-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TESTIMONIALS ==================== -->
+    <section class="container">
+      <div class="section-header centered">
+        <span class="eyebrow centered" data-reveal>Client Voices</span>
+        <h2 data-reveal style="--reveal-delay:1">The Aura Experience</h2>
+      </div>
+
+      <div class="grid grid-3">
+        <figure class="quote-card" data-reveal>
+          <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+          <div class="quote-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>The silk falls exactly the way it did in the campaign. The size guide meant it fit the first time — I've never had that online.</blockquote>
+          <figcaption class="quote-author">
+            <img class="quote-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=facearea&facepad=2.6&w=140&h=140&q=80" alt="Elena R." loading="lazy">
+            <span><strong>Elena R.</strong>Milan · Verified Client</span>
+          </figcaption>
+        </figure>
+
+        <figure class="quote-card" data-reveal style="--reveal-delay:1">
+          <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+          <div class="quote-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>The blazer arrived in three days and the tailoring is genuinely exceptional. It has become the thing I reach for every week.</blockquote>
+          <figcaption class="quote-author">
+            <img class="quote-avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=facearea&facepad=2.6&w=140&h=140&q=80" alt="James T." loading="lazy">
+            <span><strong>James T.</strong>London · Verified Client</span>
+          </figcaption>
+        </figure>
+
+        <figure class="quote-card" data-reveal style="--reveal-delay:2">
+          <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+          <div class="quote-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>Restrained, considered, and versatile enough that four pieces quietly replaced half my wardrobe.</blockquote>
+          <figcaption class="quote-author">
+            <img class="quote-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=facearea&facepad=2.6&w=140&h=140&q=80" alt="Sophia L." loading="lazy">
+            <span><strong>Sophia L.</strong>New York · Verified Client</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ==================== SERVICES ==================== -->
+    <section class="container" id="services">
+      <div class="section-header centered">
+        <span class="eyebrow centered" data-reveal>Client Care</span>
+        <h2 data-reveal style="--reveal-delay:1">How We Look After You</h2>
+        <p class="subtext" data-reveal style="--reveal-delay:2">Four things that apply to every order, without asking.</p>
+      </div>
+      <div class="feature-row" data-reveal="fade">
+        <div class="feature-item">
+          <i class="ph ph-truck"></i>
+          <h4>Complimentary Shipping</h4>
+          <p>On all orders over $200</p>
+        </div>
+        <div class="feature-item">
+          <i class="ph ph-arrow-u-up-left"></i>
+          <h4>Thirty-Day Returns</h4>
+          <p>Free collection worldwide</p>
+        </div>
+        <div class="feature-item">
+          <i class="ph ph-ruler"></i>
+          <h4>Fit Assurance</h4>
+          <p>Interactive size guides</p>
+        </div>
+        <div class="feature-item">
+          <i class="ph ph-shield-check"></i>
+          <h4>Secure Checkout</h4>
+          <p>Encrypted payments</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== NEWSLETTER ==================== -->
+    <section class="newsletter">
+      <div class="newsletter-media">
+        <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=2000&q=80" alt="" loading="lazy">
+      </div>
+      <div class="container">
+        <div class="newsletter-inner" data-reveal>
+          <span class="eyebrow">Members Only</span>
+          <h2>Join the Inner Circle</h2>
+          <p class="subtext">Private previews, first access to limited runs and an invitation to our seasonal atelier evenings.</p>
+          <!-- Mailchimp Embed Placeholder -->
+          <form class="newsletter-form" data-validate novalidate>
+            <input type="email" class="form-control" placeholder="Enter your email address" aria-label="Email address" required>
+            <button type="submit" class="btn btn-light">Subscribe</button>
+          </form>
+          <p class="newsletter-note">No more than two letters a month. Unsubscribe at any time.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="logo">Aura</a>
+          <p class="footer-about">Redefining modern elegance with curated pieces for the contemporary wardrobe. Designed in Milan, made across Europe.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="ph ph-pinterest-logo"></i></a>
+            <a href="#" aria-label="YouTube"><i class="ph ph-youtube-logo"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul class="footer-links">
+            <li><a href="shop.html?gender=women">Women's Edit</a></li>
+            <li><a href="shop.html?gender=men">Men's Edit</a></li>
+            <li><a href="shop.html?occasion=formal">Evening Wear</a></li>
+            <li><a href="shop.html?occasion=casual">Everyday Casual</a></li>
+            <li><a href="shop.html#new">New Arrivals</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Client Care</h4>
+          <ul class="footer-links">
+            <li><button class="size-guide-btn" data-garment-type="tops">Size Guide</button></li>
+            <li><a href="#">Shipping &amp; Returns</a></li>
+            <li><a href="contact.html">Enquiries</a></li>
+            <li><a href="contact.html">Book an Appointment</a></li>
+            <li><a href="contact.html">Store Locator</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>The Maison</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">Our Story</a></li>
+            <li><a href="blog.html">Journal</a></li>
+            <li><a href="home2.html">Editorial</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="login.html">Account</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Aura Fashion — Milan · Paris · New York</span>
+        <nav>
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Accessibility</a>
+        </nav>
+        <div class="footer-pay" aria-label="Accepted payment methods">
+          <i class="ph ph-credit-card"></i>
+          <i class="ph ph-apple-logo"></i>
+          <i class="ph ph-google-logo"></i>
+          <i class="ph ph-paypal-logo"></i>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Size Guide Modal -->
+  <div class="modal-overlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" aria-label="Close modal"><i class="ph ph-x"></i></button>
+      <div class="modal-body">
+        <!-- Injected via shop.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" role="status" aria-live="polite"><i class="ph ph-check-circle"></i><span></span></div>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/shop.js"></script>
+</body>
+</html>
