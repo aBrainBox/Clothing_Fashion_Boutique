@@ -3313,3 +3313,6 @@ select.form-control option { background: var(--color-secondary); color: var(--co
     max-width: 100% !important;
   }
 }
+
+/* Anchor offset for fixed navbar (nav CTA -> enquiry form) */
+#enquiry { scroll-margin-top: 120px; }
